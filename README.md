@@ -1,0 +1,69 @@
+# Revistas Científicas UTEQ – Práctica API REST (Kotlin)
+
+Aplicación Android nativa en **Kotlin** que consume los servicios web REST de la Universidad Técnica Estatal de Quevedo (`https://revistas.uteq.edu.ec/ws/`) para mostrar **revistas**, **ediciones** y **artículos científicos**, con navegación dinámica entre tres pantallas.
+
+## Objetivos de aprendizaje
+- **Consumo REST:** obtener datos JSON de servidores remotos con Volley.
+- **Listas dinámicas:** mostrar tarjetas reutilizables con RecyclerView y adaptadores.
+- **Lectura de documentos:** abrir la galerada HTML en un WebView seguro y descargar el PDF con DownloadManager.
+
+## Tecnologías
+| Librería | Uso |
+|---|---|
+| Volley 1.2.1 | Peticiones GET asíncronas, cola única, reintentos y manejo de errores |
+| Glide 4.16.0 | Carga de portadas con caché y *placeholders* |
+| RecyclerView 1.4.0 | Listas con reciclaje de vistas y adaptadores independientes |
+| Material 3 / AppCompat | Tema institucional sin ActionBar, `MaterialCardView` y botones delineados |
+
+## Arquitectura de navegación
+```
+RevistasActivity ──journal_id──▶ IssuesActivity ──issue_id──▶ PubsActivity ──▶ HtmlActivity (WebView)
+                                                                         └──▶ DownloadManager (PDF)
+```
+
+| Entidad | ID | Parámetro recibido | Endpoint | Adaptador |
+|---|---|---|---|---|
+| Revista | `journal_id` | — (inicio) | `journals.php` | `RevistaAdapter` |
+| Edición | `issue_id` | `j_id` | `issues.php?j_id=` | `IssueAdapter` |
+| Publicación | `publication_id` | `i_id` | `pubs.php?i_id=` | `PublicacionAdapter` |
+
+Patrón de consumo: **API REST → cadena JSON → modelo Kotlin → adaptador (ViewHolder) → RecyclerView**.
+
+## Estructura
+```
+app/src/main/
+├── AndroidManifest.xml          # Permiso INTERNET y 4 Activities
+├── java/ec/edu/uteq/revistas/
+│   ├── Revista.kt · Issue.kt · Publicacion.kt   # Modelos (data class + desde(JSONObject))
+│   ├── Api.kt                   # RequestQueue única de Volley + mensajes de error
+│   ├── Pantalla.kt              # Configuración común de la lista (RecyclerView + insets)
+│   ├── Enlaces.kt               # Validación de dominio HTTPS y descarga de PDF
+│   ├── RevistaAdapter.kt · IssueAdapter.kt · PublicacionAdapter.kt
+│   ├── RevistasActivity.kt · IssuesActivity.kt · PubsActivity.kt
+│   └── HtmlActivity.kt          # Visor HTML (JavaScript y acceso a archivos deshabilitados)
+└── res/
+    ├── layout/activity_lista.xml               # Pantalla compartida por las 3 Activities
+    ├── layout/item_revista.xml · item_issue.xml · item_pub.xml
+    └── values/styles.xml                       # Tema UTEQ (verde #17623B, dorado #C7A30A)
+```
+
+## Manejo de errores
+`Api.kt` clasifica las fallas de red (tiempo agotado, sin conexión, 401/403, error del servidor, JSON inválido) y muestra un mensaje en la parte superior de la lista. Al tocar **“Tocar para reintentar”** se vuelve a llamar a `cargar()`.
+
+## Seguridad de enlaces
+- Solo se aceptan URL `https://revistas.uteq.edu.ec`.
+- El PDF se descarga convirtiendo `/article/view/` en `/article/download/` y se guarda en la carpeta de descargas de la app.
+- El visor HTML no permite JavaScript ni acceso a archivos y bloquea la navegación fuera del dominio permitido.
+
+## Capturas
+| Revistas | Ediciones | Artículos |
+|---|---|---|
+| ![](capturas/01_revistas.png) | ![](capturas/02_ediciones.png) | ![](capturas/03_articulos.png) |
+
+## Ejecución
+1. Abrir el proyecto en Android Studio (AGP 9.5, Gradle 9.6).
+2. Sincronizar Gradle para descargar las dependencias.
+3. Ejecutar en un emulador o dispositivo con Internet (Android 6.0 / API 23 o superior).
+
+---
+Universidad Técnica Estatal de Quevedo · Aplicaciones Móviles · Unidad 2
