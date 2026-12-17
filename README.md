@@ -21,13 +21,13 @@ Una sola `MainActivity` con `DrawerLayout`, `MaterialToolbar`, `NavigationView` 
 | Opción | Pantalla |
 |---|---|
 | Inicio | Foto, nombre y carrera |
-| Clientes | Clientes → Lista de clientes (←) → Detalle del cliente (←). Datos de ejemplo en `Clientes.kt` |
+| Clientes | Clientes → Lista de clientes → Detalle del cliente. Datos de ejemplo en `Clientes.kt` |
 | Productos | Pantalla informativa |
 | Noticias / Videos UTEQ | Listas leídas de `assets/noticias.json` y `assets/videos.json` |
 | Revistas UTEQ | Lista del servicio web (`RevistasFragment`) |
 | YouTube / Facebook / TikTok UTEQ | Botón que abre la página oficial con un Intent |
 
-Los destinos principales muestran ☰ y los secundarios la flecha ←. El botón Atrás cierra primero el menú si está abierto.
+Todos los apartados tienen la flecha ← para regresar sin usar el gesto del teléfono. En Inicio el menú se abre con ☰ a la izquierda; en los demás apartados, con el ☰ de la derecha. El botón Atrás cierra primero el menú si está abierto.
 
 ## Arquitectura de navegación de revistas
 ```
@@ -71,28 +71,29 @@ app/src/main/
 - El visor HTML no permite JavaScript ni acceso a archivos y bloquea la navegación fuera del dominio permitido.
 
 ## Capturas
-### Menú lateral y clientes
-| Inicio | Menú lateral | Clientes |
+### Menú lateral
+| Inicio | Menú lateral | Productos |
 |---|---|---|
-| <img src="capturas/01_inicio.png" width="230" alt="Inicio"> | <img src="capturas/02_menu_lateral.png" width="230" alt="Menú lateral"> | <img src="capturas/03_clientes.png" width="230" alt="Clientes"> |
+| <img src="capturas/01_inicio.png" width="230" alt="Inicio"> | <img src="capturas/02_menu_lateral.png" width="230" alt="Menú lateral"> | <img src="capturas/13_productos.png" width="230" alt="Productos"> |
 
-| Lista de clientes (←) | Detalle del cliente (←) |
-|---|---|
-| <img src="capturas/04_lista_clientes.png" width="230" alt="Lista de clientes (←)"> | <img src="capturas/05_detalle_cliente.png" width="230" alt="Detalle del cliente (←)"> |
+### Clientes
+| Clientes | Lista de clientes | Detalle del cliente |
+|---|---|---|
+| <img src="capturas/03_clientes.png" width="230" alt="Clientes"> | <img src="capturas/04_lista_clientes.png" width="230" alt="Lista de clientes"> | <img src="capturas/05_detalle_cliente.png" width="230" alt="Detalle del cliente"> |
 
 ### Redes sociales
 | YouTube | Facebook | TikTok |
 |---|---|---|
 | <img src="capturas/06_youtube.png" width="230" alt="YouTube"> | <img src="capturas/07_facebook.png" width="230" alt="Facebook"> | <img src="capturas/08_tiktok.png" width="230" alt="TikTok"> |
 
-### Noticias y revistas
-| Noticias UTEQ | Revistas UTEQ |
-|---|---|
-| <img src="capturas/09_noticias.png" width="230" alt="Noticias UTEQ"> | <img src="capturas/10_revistas.png" width="230" alt="Revistas UTEQ"> |
+### Noticias, videos y revistas
+| Noticias UTEQ | Videos UTEQ | Revistas UTEQ |
+|---|---|---|
+| <img src="capturas/09_noticias.png" width="230" alt="Noticias UTEQ"> | <img src="capturas/14_videos.png" width="230" alt="Videos UTEQ"> | <img src="capturas/10_revistas.png" width="230" alt="Revistas UTEQ"> |
 
-| Ediciones | Artículos |
-|---|---|
-| <img src="capturas/11_ediciones.png" width="230" alt="Ediciones"> | <img src="capturas/12_articulos.png" width="230" alt="Artículos"> |
+| Ediciones | Artículos | Artículo en HTML |
+|---|---|---|
+| <img src="capturas/11_ediciones.png" width="230" alt="Ediciones"> | <img src="capturas/12_articulos.png" width="230" alt="Artículos"> | <img src="capturas/15_articulo_html.png" width="230" alt="Artículo en HTML"> |
 
 ## Ejecución
 1. Abrir el proyecto en Android Studio (AGP 9.5, Gradle 9.6).

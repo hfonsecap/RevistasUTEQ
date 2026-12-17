@@ -33,26 +33,30 @@ class MainActivity : AppCompatActivity() {
             .findFragmentById(R.id.nav_host_fragment) as NavHostFragment
         val navController = host.navController
 
-        // Destinos principales: muestran ☰. Los demás (lista y detalle) muestran la flecha ←.
-        val config = AppBarConfiguration(
-            setOf(
-                R.id.homeFragment, R.id.clientesFragment, R.id.productosFragment,
-                R.id.noticiasFragment, R.id.revistasFragment, R.id.videosFragment,
-                R.id.youtubeFragment, R.id.facebookFragment, R.id.tiktokFragment
-            ),
-            drawer
-        )
+        // Solo Inicio muestra ☰. Todos los demás apartados muestran la flecha ← para regresar.
+        val config = AppBarConfiguration(setOf(R.id.homeFragment), drawer)
         NavigationUI.setupWithNavController(toolbar, navController, config)
         NavigationUI.setupWithNavController(navView, navController)
 
         toolbar.inflateMenu(R.menu.toolbar_menu)
         toolbar.setOnMenuItemClickListener { item ->
-            if (item.itemId == R.id.action_info) {
-                Toast.makeText(
-                    this, "Howard Fonseca · Aplicaciones Móviles", Toast.LENGTH_SHORT
-                ).show()
-                true
-            } else false
+            when (item.itemId) {
+                R.id.action_menu -> {
+                    drawer.openDrawer(GravityCompat.START)
+                    true
+                }
+                R.id.action_info -> {
+                    Toast.makeText(
+                        this, "Howard Fonseca · Aplicaciones Móviles", Toast.LENGTH_SHORT
+                    ).show()
+                    true
+                }
+                else -> false
+            }
+        }
+        // Fuera de Inicio, el menú lateral se abre con el icono ☰ de la derecha.
+        navController.addOnDestinationChangedListener { _, destino, _ ->
+            toolbar.menu.findItem(R.id.action_menu).isVisible = destino.id != R.id.homeFragment
         }
 
         // Atrás: si el menú lateral está abierto, primero se cierra.

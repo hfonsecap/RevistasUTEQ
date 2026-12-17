@@ -5,6 +5,9 @@ import android.webkit.WebResourceRequest
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import com.google.android.material.appbar.MaterialToolbar
 
 class HtmlActivity : AppCompatActivity() {
     private lateinit var web: WebView
@@ -13,8 +16,14 @@ class HtmlActivity : AppCompatActivity() {
         super.onCreate(b)
         val url = intent.getStringExtra("url").orEmpty()
         if (!Enlaces.seguro(url)) { finish(); return }
-        web = WebView(this)
-        setContentView(web)
+        setContentView(R.layout.activity_html)
+        web = findViewById(R.id.web)
+        findViewById<MaterialToolbar>(R.id.toolbar).setNavigationOnClickListener { finish() }
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.raiz)) { v, w ->
+            val i = w.getInsets(WindowInsetsCompat.Type.systemBars())
+            v.setPadding(i.left, i.top, i.right, i.bottom)
+            w
+        }
         web.settings.javaScriptEnabled = false
         web.settings.allowFileAccess = false
         web.settings.allowContentAccess = false

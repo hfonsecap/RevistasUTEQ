@@ -1,5 +1,6 @@
 package ec.edu.uteq.revistas
 
+import android.view.View
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -12,6 +13,7 @@ fun AppCompatActivity.configurarLista(
 ) {
     setContentView(R.layout.activity_lista)
     findViewById<TextView>(R.id.encabezado).text = titulo
+    findViewById<View>(R.id.btn_atras).setOnClickListener { finish() }
     findViewById<TextView>(R.id.estado).setOnClickListener { recargar() }
     findViewById<RecyclerView>(R.id.lista).apply {
         layoutManager = LinearLayoutManager(this@configurarLista)

@@ -29,7 +29,7 @@ val CLIENTES = listOf(
     Cliente(8, "Pedro Zambrano", "La Maná", "0990000008", "pedro@example.com")
 )
 
-/** Destino principal del menú (☰). */
+/** Apartado Clientes. La flecha ← regresa a Inicio. */
 class ClientesFragment : Fragment(R.layout.fragment_clientes) {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
