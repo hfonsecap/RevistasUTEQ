@@ -10,7 +10,7 @@ android {
 
     defaultConfig {
         applicationId = "ec.edu.uteq.revistas"
-        minSdk = 23
+        minSdk = 24
         targetSdk = 37
         versionCode = 1
         versionName = "1.0"
@@ -28,4 +28,8 @@ dependencies {
     implementation(libs.androidx.recyclerview)
     implementation(libs.volley)
     implementation(libs.glide)
+    implementation(libs.androidx.drawerlayout)
+    implementation(libs.androidx.navigation.fragment)
+    implementation(libs.androidx.navigation.ui)
+    implementation(libs.circleimageview)
 }

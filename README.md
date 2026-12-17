@@ -15,9 +15,23 @@ Aplicación Android nativa en **Kotlin** que consume los servicios web REST de l
 | RecyclerView 1.4.0 | Listas con reciclaje de vistas y adaptadores independientes |
 | Material 3 / AppCompat | Tema institucional sin ActionBar, `MaterialCardView` y botones delineados |
 
-## Arquitectura de navegación
+## Menú lateral (Tema 8)
+Una sola `MainActivity` con `DrawerLayout`, `MaterialToolbar`, `NavigationView` y `NavHostFragment`. Los destinos están en `res/navigation/nav_graph.xml` y las opciones en `res/menu/drawer_menu.xml`.
+
+| Opción | Pantalla |
+|---|---|
+| Inicio | Foto, nombre y carrera |
+| Clientes | Clientes → Lista de clientes (←) → Detalle del cliente (←). Datos de ejemplo en `Clientes.kt` |
+| Productos | Pantalla informativa |
+| Noticias / Videos UTEQ | Listas leídas de `assets/noticias.json` y `assets/videos.json` |
+| Revistas UTEQ | Lista del servicio web (`RevistasFragment`) |
+| YouTube / Facebook / TikTok UTEQ | Botón que abre la página oficial con un Intent |
+
+Los destinos principales muestran ☰ y los secundarios la flecha ←. El botón Atrás cierra primero el menú si está abierto.
+
+## Arquitectura de navegación de revistas
 ```
-RevistasActivity ──journal_id──▶ IssuesActivity ──issue_id──▶ PubsActivity ──▶ HtmlActivity (WebView)
+RevistasFragment ──journal_id──▶ IssuesActivity ──issue_id──▶ PubsActivity ──▶ HtmlActivity (WebView)
                                                                          └──▶ DownloadManager (PDF)
 ```
 
@@ -32,17 +46,18 @@ Patrón de consumo: **API REST → cadena JSON → modelo Kotlin → adaptador (
 ## Estructura
 ```
 app/src/main/
-├── AndroidManifest.xml          # Permiso INTERNET y 4 Activities
+├── AndroidManifest.xml          # Permiso INTERNET y Activities
 ├── java/ec/edu/uteq/revistas/
 │   ├── Revista.kt · Issue.kt · Publicacion.kt   # Modelos (data class + desde(JSONObject))
 │   ├── Api.kt                   # RequestQueue única de Volley + mensajes de error
 │   ├── Pantalla.kt              # Configuración común de la lista (RecyclerView + insets)
 │   ├── Enlaces.kt               # Validación de dominio HTTPS y descarga de PDF
 │   ├── RevistaAdapter.kt · IssueAdapter.kt · PublicacionAdapter.kt
-│   ├── RevistasActivity.kt · IssuesActivity.kt · PubsActivity.kt
+│   ├── MainActivity.kt · Fragments.kt · Clientes.kt · EnlacesFragment.kt · RevistasFragment.kt
+│   ├── IssuesActivity.kt · PubsActivity.kt
 │   └── HtmlActivity.kt          # Visor HTML (JavaScript y acceso a archivos deshabilitados)
 └── res/
-    ├── layout/activity_lista.xml               # Pantalla compartida por las 3 Activities
+    ├── layout/activity_lista.xml               # Pantalla compartida por ediciones y artículos
     ├── layout/item_revista.xml · item_issue.xml · item_pub.xml
     └── values/styles.xml                       # Tema UTEQ (verde #17623B, dorado #C7A30A)
 ```
@@ -63,7 +78,7 @@ app/src/main/
 ## Ejecución
 1. Abrir el proyecto en Android Studio (AGP 9.5, Gradle 9.6).
 2. Sincronizar Gradle para descargar las dependencias.
-3. Ejecutar en un emulador o dispositivo con Internet (Android 6.0 / API 23 o superior).
+3. Ejecutar en un emulador o dispositivo con Internet (Android 7.0 / API 24 o superior).
 
 ---
 Universidad Técnica Estatal de Quevedo · Aplicaciones Móviles · Unidad 2

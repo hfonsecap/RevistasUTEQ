@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/homeFragment">
+
+    <fragment android:id="@+id/homeFragment"
+        android:name="ec.edu.uteq.revistas.HomeFragment"
+        android:label="Inicio" />
+
+    <!-- Clientes → Lista de clientes → Detalle del cliente -->
+    <fragment android:id="@+id/clientesFragment"
+        android:name="ec.edu.uteq.revistas.ClientesFragment"
+        android:label="Clientes">
+        <action android:id="@+id/action_clientes_to_lista"
+            app:destination="@id/listaClientesFragment" />
+    </fragment>
+    <fragment android:id="@+id/listaClientesFragment"
+        android:name="ec.edu.uteq.revistas.ListaClientesFragment"
+        android:label="Lista de clientes">
+        <action android:id="@+id/action_lista_to_detalle"
+            app:destination="@id/detalleFragment" />
+    </fragment>
+    <fragment android:id="@+id/detalleFragment"
+        android:name="ec.edu.uteq.revistas.DetalleFragment"
+        android:label="Detalle del cliente">
+        <argument android:name="cliente_id" app:argType="integer" />
+    </fragment>
+
+    <fragment android:id="@+id/productosFragment"
+        android:name="ec.edu.uteq.revistas.ProductosFragment"
+        android:label="Productos" />
+
+    <fragment android:id="@+id/noticiasFragment"
+        android:name="ec.edu.uteq.revistas.EnlacesFragment"
+        android:label="Noticias UTEQ">
+        <argument android:name="archivo" app:argType="string"
+            android:defaultValue="noticias.json" />
+    </fragment>
+    <fragment android:id="@+id/revistasFragment"
+        android:name="ec.edu.uteq.revistas.RevistasFragment"
+        android:label="Revistas UTEQ" />
+    <fragment android:id="@+id/videosFragment"
+        android:name="ec.edu.uteq.revistas.EnlacesFragment"
+        android:label="Videos UTEQ">
+        <argument android:name="archivo" app:argType="string"
+            android:defaultValue="videos.json" />
+    </fragment>
+
+    <!-- Redes sociales: una sola clase, cambia el icono, el nombre y el enlace -->
+    <fragment android:id="@+id/youtubeFragment"
+        android:name="ec.edu.uteq.revistas.RedSocialFragment"
+        android:label="YouTube UTEQ">
+        <argument android:name="red" app:argType="string" android:defaultValue="YouTube" />
+        <argument android:name="icono" app:argType="reference" android:defaultValue="@drawable/ic_youtube" />
+        <argument android:name="url" app:argType="string"
+            android:defaultValue="https://www.youtube.com/user/UTEQCHANNEL/videos" />
+    </fragment>
+    <fragment android:id="@+id/facebookFragment"
+        android:name="ec.edu.uteq.revistas.RedSocialFragment"
+        android:label="Facebook UTEQ">
+        <argument android:name="red" app:argType="string" android:defaultValue="Facebook" />
+        <argument android:name="icono" app:argType="reference" android:defaultValue="@drawable/ic_facebook" />
+        <argument android:name="url" app:argType="string"
+            android:defaultValue="https://www.facebook.com/uteq.ecuador/" />
+    </fragment>
+    <fragment android:id="@+id/tiktokFragment"
+        android:name="ec.edu.uteq.revistas.RedSocialFragment"
+        android:label="TikTok UTEQ">
+        <argument android:name="red" app:argType="string" android:defaultValue="TikTok" />
+        <argument android:name="icono" app:argType="reference" android:defaultValue="@drawable/ic_tiktok" />
+        <argument android:name="url" app:argType="string"
+            android:defaultValue="https://www.tiktok.com/@uteq.ec" />
+    </fragment>
+</navigation>
