@@ -71,9 +71,28 @@ app/src/main/
 - El visor HTML no permite JavaScript ni acceso a archivos y bloquea la navegación fuera del dominio permitido.
 
 ## Capturas
-| Revistas | Ediciones | Artículos |
+### Menú lateral y clientes
+| Inicio | Menú lateral | Clientes |
 |---|---|---|
-| ![](capturas/01_revistas.png) | ![](capturas/02_ediciones.png) | ![](capturas/03_articulos.png) |
+| <img src="capturas/01_inicio.png" width="230" alt="Inicio"> | <img src="capturas/02_menu_lateral.png" width="230" alt="Menú lateral"> | <img src="capturas/03_clientes.png" width="230" alt="Clientes"> |
+
+| Lista de clientes (←) | Detalle del cliente (←) |
+|---|---|
+| <img src="capturas/04_lista_clientes.png" width="230" alt="Lista de clientes (←)"> | <img src="capturas/05_detalle_cliente.png" width="230" alt="Detalle del cliente (←)"> |
+
+### Redes sociales
+| YouTube | Facebook | TikTok |
+|---|---|---|
+| <img src="capturas/06_youtube.png" width="230" alt="YouTube"> | <img src="capturas/07_facebook.png" width="230" alt="Facebook"> | <img src="capturas/08_tiktok.png" width="230" alt="TikTok"> |
+
+### Noticias y revistas
+| Noticias UTEQ | Revistas UTEQ |
+|---|---|
+| <img src="capturas/09_noticias.png" width="230" alt="Noticias UTEQ"> | <img src="capturas/10_revistas.png" width="230" alt="Revistas UTEQ"> |
+
+| Ediciones | Artículos |
+|---|---|
+| <img src="capturas/11_ediciones.png" width="230" alt="Ediciones"> | <img src="capturas/12_articulos.png" width="230" alt="Artículos"> |
 
 ## Ejecución
 1. Abrir el proyecto en Android Studio (AGP 9.5, Gradle 9.6).
